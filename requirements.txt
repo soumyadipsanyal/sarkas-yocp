@@ -1,0 +1,17 @@
+# Packages for Sarkas (dev branch, commit 02dd14b) on Python 3.9.
+# Install these first, then Sarkas itself with --no-deps (see README).
+numpy==1.26.4
+scipy==1.12.0
+pandas==2.2.1
+numba==0.59.0
+pyfftw==0.13.1
+tables==3.9.2
+h5py==3.10.0
+matplotlib==3.8.3
+seaborn==0.13.2
+ipython==8.18.1
+pyfiglet==0.8.post1
+fmm3dpy==1.0.0
+pyyaml
+tqdm
+setuptools<70
