@@ -1,0 +1,41 @@
+# Yukawa one-component plasma at kappa = 2, Gamma = 20, for Sarkas (dev branch).
+# Units are cgs. For this density and charge: a = 1.2805e-8 cm, omega_p = 7.6858e14 1/s.
+# So dt = 0.05/omega_p, rc = 5 a, equilibration = 100/omega_p, production = 1000/omega_p.
+
+Particles:
+    - Species:
+        name: C
+        number_density: 1.137000e+23   # ions per cm^3
+        mass: 2.008900e-23             # g, a carbon ion
+        num: 1000                      # number of particles
+        Z: 6.0                         # ion charge
+        temperature: 2.34891756e+05    # K: gives Gamma = 20 at this density and charge
+
+Potential:
+    type: Yukawa
+    method: PP                         # direct pair sums inside the cut-off
+    screening_length_type: from_kappa
+    kappa: 2.0
+    rc: 6.40255984e-08                 # cut-off radius, 5 a
+
+Integrator:
+    type: Verlet
+    dt: 6.50551455e-17                 # s, i.e. 0.05/omega_p
+    thermostat_type: Berendsen
+    thermalization_timestep: 50        # thermostat switches on at step 50 of equilibration
+    berendsen_tau: 5.0                 # Berendsen time, in time steps
+
+Parameters:
+    rand_seed: 2026
+    units: cgs
+    boundary_conditions: periodic
+    load_method: random_no_reject      # uniform random start: the paper's "Uni"
+    equilibration_steps: 2000          # thermostat phase, 100/omega_p
+    production_steps: 20000            # thermostat off (NVE), 1000/omega_p
+    eq_dump_step: 5                    # save every 5 steps while equilibrating
+    prod_dump_step: 4                  # save velocities every 0.2/omega_p in production
+
+IO:
+    verbose: yes
+    job_dir: yocp_k2_g20
+    data_to_save: ["vel", "rdf_hist"]
