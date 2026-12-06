@@ -5,6 +5,7 @@ Wigner-Seitz radius), times in 1/omega_p and velocities in a*omega_p. In these u
 Z(0) = <v^2> = 1/Gamma_eff, and the Green-Kubo integral gives D* = D/(a^2 omega_p) directly.
 """
 
+import re
 from pathlib import Path
 
 import numpy as np
@@ -48,6 +49,37 @@ def load_energy(p, phase):
     df = pd.read_csv(p["sim_dir"] / phase / f"{phase}Energy_{p['job']}.csv", index_col=False)
     df = df.sort_values("Time")
     return df["Time"].to_numpy() * p["wp"], df
+
+
+def load_velocities(p, use_cache=True):
+    """Production velocities in units of a*omega_p, shape (n_times, n_particles, 3), and the
+    dump times in 1/omega_p.
+
+    The dumps are named checkpoint_<step>.npz and must be sorted by the step number: sorting
+    the names as text puts checkpoint_100 before checkpoint_20. Reading 5,001 small files is
+    slow, so the stacked array is cached next to them, inside SarkasSimulations/ (git ignores it).
+    """
+    prod = p["sim_dir"] / "Production"
+    cache = prod / "velocities_reduced.npz"
+    if use_cache and cache.exists():
+        with np.load(cache) as d:
+            return d["t"], d["v"]
+    files = sorted(prod.glob("dumps/checkpoint_*.npz"), key=lambda f: int(re.findall(r"\d+", f.stem)[-1]))
+    if not files:
+        raise FileNotFoundError(f"no dumps in {prod / 'dumps'}: run the simulation first")
+    t = np.empty(len(files))
+    v = None
+    for i, f in enumerate(files):
+        with np.load(f) as d:
+            if v is None:
+                v = np.empty((len(files),) + d["vel"].shape)
+            v[i] = d["vel"]
+            t[i] = d["time"]
+    t *= p["wp"]
+    v /= p["a"] * p["wp"]
+    if use_cache:
+        np.savez(cache, t=t, v=v)
+    return t, v
 
 
 def results_path(name):
