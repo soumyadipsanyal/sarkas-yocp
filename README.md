@@ -39,6 +39,30 @@ From this folder:
 python scripts/run_sim.py inputs/yocp_k2_g20.yaml
 ```
 
+A run takes about four minutes on a laptop. Then the analysis, from the same folder:
+
+```
+python analysis/check_temperature.py
+python analysis/vacf.py
+python analysis/green_kubo.py
+python analysis/ohta_hamaguchi.py
+python analysis/windowing.py
+```
+
+Each analysis script reads `inputs/yocp_k2_g20.yaml` unless you give it another input file.
+
+For the second seed:
+
+```
+python scripts/run_sim.py inputs/yocp_k2_g20_s2.yaml
+python analysis/check_temperature.py inputs/yocp_k2_g20_s2.yaml
+python analysis/vacf.py inputs/yocp_k2_g20_s2.yaml
+python analysis/green_kubo.py inputs/yocp_k2_g20_s2.yaml
+python analysis/ohta_hamaguchi.py inputs/yocp_k2_g20_s2.yaml
+python analysis/windowing.py inputs/yocp_k2_g20_s2.yaml
+python analysis/compare_seeds.py
+```
+
 ## Results
 
 None yet.
@@ -52,3 +76,5 @@ The input file is adapted from the YOCP example in the Sarkas repository (`docs/
 - L. G. Silvestri, L. J. Stanek, G. Dharuman, Y. Choi and M. S. Murillo, Sarkas: A fast pure-python molecular dynamics suite for plasma physics, Comput. Phys. Commun. 272, 108245 (2022).
 - H. Ohta and S. Hamaguchi, Phys. Plasmas 7, 4506 (2000).
 - Silvestri, Johnson and Murillo, Adaptive Equilibration of Molecular Dynamics Simulations, arXiv:2505.04362 (2025).
+- N. Madras and A. D. Sokal, J. Stat. Phys. 50, 109 (1988), Appendix C (automatic windowing).
+- A. D. Sokal, Monte Carlo Methods in Statistical Mechanics: Foundations and New Algorithms, lecture notes (1996).
