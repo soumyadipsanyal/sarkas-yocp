@@ -1,10 +1,10 @@
 # sarkas-yocp
 
-Molecular dynamics of the Yukawa one-component plasma (YOCP) with [Sarkas](https://github.com/murillo-group/sarkas), and my own analysis of the output. The first goal is the self-diffusion coefficient from the Green–Kubo relation, checked against the fit of Ohta and Hamaguchi (2000).
+This is my analysis of the output of the Molecular dynamics of the Yukawa one-component plasma (YOCP) with [Sarkas](https://github.com/murillo-group/sarkas). The goal for the work, as of now, is to calculate the self-diffusion coefficient from the Green–Kubo relation, and then check it against the fit of Ohta and Hamaguchi (2000).
 
 ## System
 
-Ions interact through the screened Coulomb (Yukawa) potential φ(r) ∝ e^(−κr/a)/r, where a is the Wigner–Seitz radius. The state is set by the coupling Γ = (Ze)²/(a k_B T) and the screening κ = a/λ. Times are in units of 1/ω_p, and the reduced diffusion coefficient is D* = D/(a²ω_p).
+The screened Coulomb (Yukawa) potential φ(r) ∝ e^(−κr/a)/r is through where the ions interact. In this equation, a is the Wigner–Seitz radius. The coupling Γ = (Ze)²/(a k_B T) and the screening κ = a/λ are setting the state. All times are in units of 1/ω_p. The reduced diffusion coefficient is D* = D/(a²ω_p).
 
 | Setting | Value |
 |---|---|
@@ -18,9 +18,9 @@ Ions interact through the screened Coulomb (Yukawa) potential φ(r) ∝ e^(−κ
 ## Layout
 
 - `inputs/` Sarkas input files
-- `scripts/run_sim.py` runs Sarkas on an input file
-- `analysis/` my analysis code
-- `results/` figures and small result files
+- `scripts/run_sim.py` runs Sarkas on one of the input files
+- `analysis/` analysis code
+- `results/` figures and result files
 
 ## Setup (Windows, Anaconda Prompt)
 
@@ -33,13 +33,11 @@ pip install --no-deps https://github.com/murillo-group/sarkas/archive/02dd14b5e7
 
 ## Running
 
-From this folder:
-
 ```
 python scripts/run_sim.py inputs/yocp_k2_g20.yaml
 ```
 
-A run takes about four minutes on a laptop. Then the analysis, from the same folder:
+A run's duration depends on the specs of the computer. It took around four minutes on my Razer Blade 16 (Intel Core I9 Ultra, 32 GB RAM, RTX 5080 GPU). For the analysis:
 
 ```
 python analysis/check_temperature.py
@@ -49,9 +47,7 @@ python analysis/ohta_hamaguchi.py
 python analysis/windowing.py
 ```
 
-Each analysis script reads `inputs/yocp_k2_g20.yaml` unless you give it another input file.
-
-For the second seed:
+Each analysis script reads `inputs/yocp_k2_g20.yaml` as the simulaton was only run on it. After running simulations on any additional input files, the analysis run lines need to mention the exact input file, as shown below for the second seed:
 
 ```
 python scripts/run_sim.py inputs/yocp_k2_g20_s2.yaml
@@ -65,7 +61,7 @@ python analysis/compare_seeds.py
 
 ## Results
 
-From my first run, `inputs/yocp_k2_g20.yaml`, except the last two rows. The script that gives each number is in brackets.
+These are all from my first run, `inputs/yocp_k2_g20.yaml`. The last two rows uses `inputs/yocp_k2_g20_s2.yaml` as well.
 
 | Quantity | Value |
 |---|---|
