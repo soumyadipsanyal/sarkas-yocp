@@ -65,7 +65,23 @@ python analysis/compare_seeds.py
 
 ## Results
 
-None yet.
+From my first run, `inputs/yocp_k2_g20.yaml`, except the last two rows. The script that gives each number is in brackets.
+
+| Quantity | Value |
+|---|---|
+| Peak temperature after the random start (check_temperature) | 3.68 T_d at t = 2.50/ω_p |
+| Production: mean of T/T_d (check_temperature) | 0.9978 |
+| Production: mean of abs(T/T_d − 1), the 1% test of Silvestri, Johnson and Murillo (check_temperature) | 0.0102 |
+| Effective coupling Γ_eff = Γ / mean(T/T_d) (check_temperature) | 20.045 |
+| Z(0), which should equal 1/Γ_eff (vacf) | 0.04989 |
+| D* with the integral cut at t = 20/ω_p and 40/ω_p (green_kubo) | 0.08920 and 0.09542 |
+| D* plateau: mean over cut-offs from 100/ω_p to 200/ω_p (green_kubo) | 0.09875 |
+| Ohta–Hamaguchi fit at Γ_eff (ohta_hamaguchi) | 0.09632, 2.5% below the plateau |
+| D* at the Madras–Sokal window, c = 6 and c = 10 (windowing) | 0.09452 and 0.09660 |
+| Second seed, `inputs/yocp_k2_g20_s2.yaml`: plateau D* (compare_seeds) | 0.09762 |
+| Both seeds: plateau D*, mean ± half the difference (compare_seeds) | 0.09819 ± 0.00057 |
+
+![D* against the cut-off of the Green–Kubo integral, with the Ohta–Hamaguchi fit](results/d_vs_fit_yocp_k2_g20.png)
 
 ## Notes
 
