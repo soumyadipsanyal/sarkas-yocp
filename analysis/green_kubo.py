@@ -1,15 +1,10 @@
-"""Green-Kubo running integral for the self-diffusion coefficient.
+"""Green-Kubo running integral for D* = D/(a^2 omega_p).
 
-D = (1/3) * integral from 0 to infinity of Z(t) dt; the 1/3 averages over x, y and z. With
-velocities in a*omega_p and time in 1/omega_p this gives D* = D/(a^2 omega_p) directly.
-
-The integral has to stop somewhere. Plotting it against the cut-off t_cut (the running integral)
-shows the choice: it rises while Z(t) is large, levels off once Z has decayed, and after that
-only adds noise. The plateau is taken as the mean over 100 <= t_cut <= 200. The integral uses
-the trapezoidal rule on the 0.2/omega_p grid of the saved Z.
-
+D = (1/3) * integral of Z(t) dt, trapezoidal rule on the 0.2/omega_p grid.
+Plateau = mean of the running integral over cut-offs from 100 to 200/omega_p.
 Needs results/vacf_<job>.csv from vacf.py.
-Usage, from the repository folder: python analysis/green_kubo.py [input file]
+
+Usage: python analysis/green_kubo.py [input.yaml]
 """
 
 import sys

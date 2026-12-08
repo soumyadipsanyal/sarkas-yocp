@@ -1,17 +1,10 @@
-"""Velocity autocorrelation function Z(t) = < v_i(t0) . v_i(t0 + t) >, averaged over particles i
-and over every time origin t0.
+"""VACF Z(t) = <v_i(t0) . v_i(t0 + t)>, averaged over particles and time origins.
 
-Method. The direct double loop over origins and lags costs O(n^2) per particle and component;
-the FFT gives the same sums in O(n log n) (Wiener-Khinchin theorem). Two details make it exact:
-zero-pad each series to twice its length, so the FFT's circular correlation (which wraps the
-end of the series round to the start) becomes the ordinary one; and divide lag k by n - k, the
-number of origins that contribute to it, so every lag is an average. See Numerical Recipes,
-section 13.2. Particles are processed 100 at a time to keep the FFT arrays small.
+FFT method (Numerical Recipes 13.2): zero-pad to 2n and divide lag k by n - k.
+Particles go 100 at a time. Checks Z(0) = 1/Gamma_eff and a brute-force loop on 20 particles.
+Saves results/vacf_<job>.csv (up to t = 200/omega_p) and a plot.
 
-Checks: Z(0) = <v^2> = 1/Gamma_eff (equipartition), and the FFT agrees with a brute-force loop.
-
-Usage, from the repository folder: python analysis/vacf.py [input file]
-Writes results/vacf_<job>.csv (t and Z up to t = 200) and results/vacf_<job>.png.
+Usage: python analysis/vacf.py [input.yaml]
 """
 
 import sys

@@ -1,23 +1,11 @@
-"""Compare D* with the fit of Ohta and Hamaguchi, Phys. Plasmas 7, 4506 (2000).
+"""Compare D* with the Ohta and Hamaguchi fit, Phys. Plasmas 7, 4506 (2000).
 
-Their fit (Table III), for kappa = 2:
-    D / (omega_E a^2) = alpha (T* - 1)^beta + gamma,   T* = T/T_m = Gamma_m/Gamma,
-    alpha = 0.0131, beta = 1.04, gamma = 0.00385, and Gamma_m = 440.1 (their Table I).
-Units. They divide D by omega_E a^2, with omega_E the Einstein frequency of the fcc lattice.
-Their Table I lists sqrt(3) omega_E/omega_p = 0.5315 at kappa = 2, so omega_E = 0.3069 omega_p;
-multiplying by that ratio gives D* = D/(a^2 omega_p), the units used here.
-
-einstein_ratio() recomputes omega_E/omega_p from a lattice sum as a check. It uses bcc (they say
-fcc and bcc differ by less than 1%). For a Yukawa potential, Laplacian(phi) = kappa_D^2 phi away
-from r = 0, so omega_E^2 = (1/3m) sum_j Laplacian(phi)(R_j), which in units of omega_p^2 is
-(kappa^2/9) * sum_j a e^{-kappa R_j/a} / R_j.
-
-Use Gamma_eff from the production temperature, not 20: a 1% error in T moves D by about 1.1%.
-Their data use N = 300 particles, and they note that D depends on N at a level comparable to
-their other errors, so agreement within a few per cent is good.
-
+kappa = 2 (Tables I and III): D/(omega_E a^2) = 0.0131 (Gamma_m/Gamma - 1)^1.04 + 0.00385,
+Gamma_m = 440.1, omega_E = 0.5315/sqrt(3) omega_p (a bcc lattice sum gives the same).
+Uses Gamma_eff, not 20. Their runs had N = 300, so a few per cent is as close as it gets.
 Needs results/vacf_<job>.csv from vacf.py.
-Usage, from the repository folder: python analysis/ohta_hamaguchi.py [input file]
+
+Usage: python analysis/ohta_hamaguchi.py [input.yaml]
 """
 
 import sys

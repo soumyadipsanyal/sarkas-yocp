@@ -1,15 +1,10 @@
 """Temperature during equilibration and production.
 
-Equilibration. The uniform random start puts some ions very close together; as they fly apart,
-potential energy turns into kinetic energy and T jumps (disorder-induced heating). The Berendsen
-thermostat only switches on at step 50, so the jump is visible before the thermostat pulls T back.
+Checks the disorder-induced heating peak at the start, the 1% test from Silvestri,
+Johnson and Murillo (2025, Eq. 25) on the production run, the energy drift, and
+Gamma_eff = Gamma / <T/T_d>.
 
-Production. The thermostat is off, so T fluctuates around its own mean. The paper's test
-(Silvestri, Johnson and Murillo 2025, Eq. 25) asks for the average of |T/T_d - 1| to be below 1%.
-A tiny drift in total energy confirms the time step. Gamma_eff = Gamma / <T/T_d> is the coupling
-the run actually simulated.
-
-Usage, from the repository folder: python analysis/check_temperature.py [input file]
+Usage: python analysis/check_temperature.py [input.yaml]
 """
 
 import sys

@@ -1,15 +1,9 @@
-"""Run-to-run spread from runs with different seeds.
+"""Run-to-run spread between seeds: mean +/- half the range of D* (plateau and c = 10 window).
 
-One run gives one number. A run with another seed starts from different random positions and
-velocities, so its trajectory is independent of the first; the spread between runs estimates the
-statistical error of a single run. With only two runs, quote the mean and half the difference.
+Run the s2 simulation and vacf.py on it first. With no arguments it compares
+inputs/yocp_k2_g20.yaml and inputs/yocp_k2_g20_s2.yaml.
 
-Run the second simulation and vacf.py on it first:
-    python scripts/run_sim.py inputs/yocp_k2_g20_s2.yaml
-    python analysis/vacf.py inputs/yocp_k2_g20_s2.yaml
-Usage, from the repository folder:
-    python analysis/compare_seeds.py [input file] [input file] ...
-With no arguments it compares inputs/yocp_k2_g20.yaml and inputs/yocp_k2_g20_s2.yaml.
+Usage: python analysis/compare_seeds.py [input.yaml input.yaml ...]
 """
 
 import sys

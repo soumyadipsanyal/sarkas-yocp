@@ -1,20 +1,11 @@
-"""Choose the Green-Kubo cut-off automatically with the Madras-Sokal window.
+"""Pick the Green-Kubo cut-off with the Madras-Sokal automatic window.
 
-Normalised autocorrelation rho(t) = Z(t)/Z(0) and its running integral tau(t) = integral_0^t rho.
-Rule (Madras and Sokal, J. Stat. Phys. 50, 109 (1988), Appendix C; Sokal's 1996 lecture notes):
-stop at the smallest window W with W >= c * tau(W), for a window factor c of about 4 to 10. Once
-rho has decayed, tau(W) stops growing while W keeps growing, so the rule stops a few correlation
-times out: late enough that an exponential tail is negligible, early enough to skip the noise.
-
-In Monte Carlo time, which is discrete, tau_int(M) = 1/2 + sum_{t=1}^{M} rho(t) and the rule reads
-M >= c * tau_int(M). Here time is continuous, so the sum becomes the integral.
-
-Expect it to stop too early here. The rule assumes roughly exponential decay; when rho has a slow
-tail it underestimates (Li, Madras and Sokal 1995 show this for the pivot algorithm), and the
-velocity autocorrelation has a long, small, positive tail.
-
+tau(W) = integral from 0 to W of Z(t)/Z(0) dt; stop at the smallest W with W >= c * tau(W)
+(Madras and Sokal 1988, Appendix C), for c from 4 to 10. Borrowed from MCMC error analysis.
+It assumes roughly exponential decay, so it should stop early on the VACF's slow tail.
 Needs results/vacf_<job>.csv from vacf.py.
-Usage, from the repository folder: python analysis/windowing.py [input file]
+
+Usage: python analysis/windowing.py [input.yaml]
 """
 
 import sys
